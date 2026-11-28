@@ -1,0 +1,12 @@
+# build output
+dist/
+*.apk
+# NEVER commit signing keys or passwords
+*.p12
+*.jks
+*.keystore
+keystore.properties
+signing-private/
+.pw
+__pycache__/
+.DS_Store

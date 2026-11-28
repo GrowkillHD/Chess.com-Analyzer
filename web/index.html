@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chess.com Game Analyzer</title>
+<meta name="application-name" content="Chess.com Game Analyzer">
+<meta name="theme-color" content="#1f1e1b">
+<meta name="app-version" content="1.0.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2381b64c'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23fff'%3E%E2%99%9F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mobile-ui.css">
+</head><body>
+<div class="splash-screen" id="splash-screen" role="status" aria-label="Loading Chess.com Game Analyzer">
+  <div class="splash-content">
+    <div class="splash-logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path d="M16 3a4.200 4.200 0 0 1 2.400 7.700c3.300 1.400 5 4.400 5 8.300H8.600c0-3.900 1.700-6.900 5-8.300A4.200 4.200 0 0 1 16 3z" fill="#81b64c"/><rect x="7.500" y="20" width="17" height="4" rx="1.500" fill="#81b64c"/><rect x="6" y="24.500" width="20" height="3.500" rx="1.700" fill="#5d8a36"/></svg>
+    </div>
+    <h1>Chess.com Game Analyzer</h1>
+    <p>Made by <strong>GrowkillHD</strong></p>
+    <div class="splash-loader" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-brill" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#07aca6"/><g transform="translate(-1.7 2.64) scale(0.78)"><rect x="10.9" y="5" width="2.2" height="8.8" rx="1.1" fill="#fff"/><circle cx="12" cy="17.4" r="1.35" fill="#fff"/></g><g transform="translate(6.9 2.64) scale(0.78)"><rect x="10.9" y="5" width="2.2" height="8.8" rx="1.1" fill="#fff"/><circle cx="12" cy="17.4" r="1.35" fill="#fff"/></g></symbol><symbol id="i-great" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#4d8db1"/><rect x="10.9" y="5" width="2.2" height="8.8" rx="1.1" fill="#fff"/><circle cx="12" cy="17.4" r="1.35" fill="#fff"/></symbol><symbol id="i-best" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#93c437"/><polygon points="12.00,6.20 13.65,10.33 18.09,10.62 14.66,13.47 15.76,17.78 12.00,15.40 8.24,17.78 9.34,13.47 5.91,10.62 10.35,10.33" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></symbol><symbol id="i-exc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#94bd39"/><rect x="5.9" y="10.8" width="2.7" height="7.4" rx=".7" fill="#fff"/><path d="M9.8 11 12.2 6.1C12.5 5.4 13.9 5.6 14 6.7L13.6 9.5H17.2C18.3 9.5 19 10.4 18.7 11.5L17.8 16.6C17.6 17.5 16.9 18 16.1 18H9.8Z" fill="#fff"/></symbol><symbol id="i-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#8db086"/><polyline points="6.8,12.6 10.4,16.2 17.4,8.4" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#a88865"/><path d="M5.4 7.6C8.2 7 10.6 7.5 11.6 8.8V17.4C10.4 16.4 8.1 16 5.4 16.6Z" fill="#fff"/><path d="M18.6 7.6C15.8 7 13.4 7.5 12.4 8.8V17.4C13.6 16.4 15.9 16 18.6 16.6Z" fill="#fff"/></symbol><symbol id="i-inacc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#f7c00d"/><g transform="translate(-1.5 2.64) scale(0.78)"><path d="M9.2 9.1C9.2 7.3 10.4 6.2 12.1 6.2S15 7.3 15 8.9C15 11.3 12.1 11.4 12.1 14" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="12.1" cy="17.6" r="1.35" fill="#fff"/></g><g transform="translate(6.9 2.64) scale(0.78)"><rect x="10.9" y="5" width="2.2" height="8.8" rx="1.1" fill="#fff"/><circle cx="12" cy="17.4" r="1.35" fill="#fff"/></g></symbol><symbol id="i-mist" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#f48a02"/><path d="M9.2 9.1C9.2 7.3 10.4 6.2 12.1 6.2S15 7.3 15 8.9C15 11.3 12.1 11.4 12.1 14" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="12.1" cy="17.6" r="1.35" fill="#fff"/></symbol><symbol id="i-miss" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#f9644e"/><path d="M8.2 8.2 15.8 15.8M15.8 8.2 8.2 15.8" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></symbol><symbol id="i-blun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#de2221"/><g transform="translate(-1.7 2.64) scale(0.78)"><path d="M9.2 9.1C9.2 7.3 10.4 6.2 12.1 6.2S15 7.3 15 8.9C15 11.3 12.1 11.4 12.1 14" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="12.1" cy="17.6" r="1.35" fill="#fff"/></g><g transform="translate(6.9 2.64) scale(0.78)"><path d="M9.2 9.1C9.2 7.3 10.4 6.2 12.1 6.2S15 7.3 15 8.9C15 11.3 12.1 11.4 12.1 14" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="12.1" cy="17.6" r="1.35" fill="#fff"/></g></symbol><symbol id="i-win" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#7fa650"/><path d="M6.3 16.4 5.4 9.2 9.4 12.1 12 7.6 14.6 12.1 18.6 9.2 17.7 16.4Z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/><rect x="6.4" y="17.4" width="11.2" height="1.7" rx=".8" fill="#fff"/></symbol><symbol id="i-resign" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#d83a31"/><path d="M8.6 5.6V19" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><path d="M9.4 6.6H17L14.7 9.7 17 12.8H9.4Z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></symbol><symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#d83a31"/><circle cx="12" cy="12.4" r="6.2" fill="none" stroke="#fff" stroke-width="1.9"/><path d="M12 8.8V12.6L14.5 14.1M10.2 5.2H13.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-mate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#d83a31"/><path d="M10.1 6.2 9 17.8M15.1 6.2 14 17.8M6.8 9.9H17.6M6.4 14.3H17.2" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></symbol><symbol id="i-draw" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#8b8987"/><path d="M7 9.6H17M7 14.4H17" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></symbol></defs></svg>
+<div class="shell">
+<aside class="side">
+  <div class="brand">
+    <a class="logo" href="#" onclick="return false"><svg viewBox="0 0 32 32"><path d="M16 3a4.200 4.200 0 0 1 2.400 7.700c3.300 1.400 5 4.400 5 8.300H8.600c0-3.900 1.700-6.900 5-8.300A4.200 4.200 0 0 1 16 3z" fill="#81b64c"/><rect x="7.500" y="20" width="17" height="4" rx="1.500" fill="#81b64c"/><rect x="6" y="24.500" width="20" height="3.500" rx="1.700" fill="#5d8a36"/></svg><b>Chess<i>.com</i></b></a>
+    <p class="t2">Chess.com Game Analyzer</p>
+    <p class="by">Made by <a href="https://github.com/GrowkillHD" target="_self" rel="noopener">GrowkillHD</a></p>
+  </div>
+  <nav class="nav">
+    <button class="ni" data-v="analyze" title="Analyze"><svg viewBox="0 0 32 32"><circle cx="13.5" cy="13.5" r="9" fill="#4fd36b" fill-opacity=".12" stroke="#4fd36b" stroke-width="3.2"/><path d="M20.4 20.4 27.5 27.5" stroke="#4fd36b" stroke-width="4.2" stroke-linecap="round"/><path d="M13.5 9.4v8.2M9.4 13.5h8.2" stroke="#4fd36b" stroke-width="2.6" stroke-linecap="round"/></svg><span>Analyze</span></button>
+    <button class="ni" data-v="play" title="Play"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="27" rx="9" ry="2.6" fill="#0003"/><path d="M16 4a4.6 4.6 0 0 1 2.7 8.3c3.5 1.5 5.3 4.7 5.3 8.7H8c0-4 1.8-7.200 5.300-8.700A4.600 4.600 0 0 1 16 4z" fill="#f4f1ea"/><rect x="7" y="21" width="18" height="4" rx="1.500" fill="#d6d1c6"/><rect x="6" y="25" width="20" height="3" rx="1.500" fill="#b9b3a6"/></svg><span>Play</span></button>
+    <button class="ni sub" data-v="bot" title="Play Bots"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="17" rx="5" fill="#8a96a3"/><rect x="14.500" y="3" width="3" height="6" fill="#8a96a3"/><circle cx="16" cy="3.500" r="2.500" fill="#f48a02"/><circle cx="11.500" cy="17" r="3.200" fill="#fff"/><circle cx="20.500" cy="17" r="3.200" fill="#fff"/><circle cx="11.500" cy="17" r="1.500" fill="#262522"/><circle cx="20.500" cy="17" r="1.500" fill="#262522"/><rect x="11" y="22" width="10" height="2" rx="1" fill="#262522" opacity=".6"/></svg><span>Play Bots</span></button>
+    <button class="ni" data-v="openings" title="Openings"><svg viewBox="0 0 32 32"><path d="M3 7c4-2 9-2 13 1v19c-4-3-9-3-13-1z" fill="#a88865"/><path d="M29 7c-4-2-9-2-13 1v19c4-3 9-3 13-1z" fill="#c9a77d"/><path d="M6 11c2.500-.8 5-.8 7 .4M6 15c2.500-.8 5-.8 7 .4M19 11.400c2-1.200 4.500-1.200 7-.4M19 15.400c2-1.200 4.500-1.200 7-.4" stroke="#fff" stroke-opacity=".7" stroke-width="1.400" fill="none" stroke-linecap="round"/></svg><span>Openings</span></button>
+    <button class="ni" data-v="puzzles" title="Puzzles"><svg viewBox="0 0 32 32"><path d="M4 11h6a3.500 3.500 0 1 1 7 0h6v6a3.500 3.500 0 1 1 0 7v5H4z" fill="#8b8987"/><path d="M4 11h6a3.500 3.500 0 1 1 7 0h6v6a3.500 3.500 0 1 1 0 7v5H4z" fill="#fff" opacity=".16"/></svg><span>Puzzles</span></button>
+    <button class="ni about-nav" data-v="about" title="About this app" aria-label="About this app"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#5c9b78"/><circle cx="16" cy="10" r="1.8" fill="#fff"/><path d="M16 14v8" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg><span>About this app</span></button>
+  </nav>
+  <div class="grow"></div>
+  <div class="side-foot">
+    <div class="me" id="me"><span class="mav" id="mav">♟︎</span><div><b id="mname">Guest</b><small id="msub">Not signed in</small></div></div>
+    <div class="tools"><button id="theme" title="Theme">🌓</button><button data-mute title="Sound"></button></div>
+  </div>
+</aside>
+<main class="main">
+
+
+<section class="view" id="v-analyze">
+  <div class="left">
+    <div class="pl" id="ptop"></div>
+    <div class="brow"><div class="bar" id="bar"><div class="b"></div><div class="w" id="barw" style="height:50%"></div><span id="barlab">0.00</span></div><div id="aboard"></div></div>
+    <div class="pl" id="pbot"></div>
+  </div>
+  <div class="right" id="aright">
+    <div class="tabs">
+      <button class="tab on" data-t="coach">♟ Analysis</button>
+      <button class="tab" data-t="rv">📊 Review</button>
+      <button class="tab" data-t="an">♞ Moves</button>
+      <button class="tab" data-t="pg">📥 Load</button>
+    </div>
+    <div class="pane pane-coach" id="p-coach">
+      <div class="coach"><div class="cav" id="cav"></div>
+        <div class="bub"><div class="bubhead"><span id="cico" style="display:contents"></span><span id="chead"></span><span class="cev" id="cev" hidden></span></div><div id="ctext"></div></div></div>
+      <div class="opn"><span class="otxt" id="opn">Starting position</span><span class="cbtns" id="cbtns" hidden><button id="cBest" hidden>Best move</button><button id="cKey" title="Jump to the next important moment">Key moment</button></span></div>
+      <svg class="graph" id="graph" hidden></svg>
+      <div class="aopen" id="aopen"></div>
+    </div>
+    <div class="pane" id="p-rv" hidden><div class="rv">
+      <div class="gr"><span></span><b id="nw">White</b><span></span><b id="nb">Black</b></div>
+      <div class="gr"><span class="lb">Players</span><div class="av2" id="avw"></div><span></span><div class="av2 k" id="avb"></div></div>
+      <div class="gr"><span class="lb">Accuracy</span><b class="ab" id="accw">–</b><span></span><b class="ab d" id="accb">–</b></div>
+      <hr><div class="cnt" id="cnt"></div>
+      <div class="gr rate"><span class="lb">Game Rating</span><b class="ab" id="elw">–</b><span></span><b class="ab d" id="elb">–</b></div>
+    </div></div>
+    <div class="pane" id="p-an" hidden>
+      <div class="engrow"><span class="evbox" id="ev">0.00</span><span id="best">Load a game to start</span><span class="en" id="engname"></span></div>
+      <div class="moves" id="moves"></div>
+    </div>
+    <div class="pane" id="p-pg" hidden>
+      <div class="row" style="margin-top:0"><input id="cu" placeholder="chess.com username" autocomplete="off" spellcheck="false"><button class="pri" id="cl">Load games</button></div>
+      <div id="glist" style="margin-top:8px"></div>
+      <div class="slab" style="margin-top:8px">Or paste a game link / PGN</div>
+      <textarea id="pgn" spellcheck="false" style="margin-top:5px"></textarea>
+      <div class="row"><button class="pri" id="go">Analyze</button><select id="depth"><option value="12">Fast (depth 12)</option><option value="14" selected>Accurate (depth 14)</option><option value="18">Deep (depth 18)</option></select></div>
+    </div>
+    <div class="msg" id="msg">Load a game to start.</div>
+    <div class="pb"><div id="pbar"></div></div>
+    <div class="ctrl"><button id="b0" title="Start">⏮</button><button id="b1" title="Back">◀</button><button id="b2" title="Next">▶</button><button id="b3" title="End">⏭</button><button id="bf" title="Flip board">⇅</button><button id="bm" data-mute title="Sound"></button></div>
+  </div>
+</section>
+<section class="view" id="v-play" hidden></section>
+<section class="view" id="v-bot" hidden></section>
+<section class="view" id="v-openings" hidden></section>
+<section class="view" id="v-puzzles" hidden></section>
+<section class="view about-view" id="v-about" hidden>
+  <div class="about-shell">
+    <header class="about-heading">
+      <div class="about-app-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3a4.200 4.200 0 0 1 2.400 7.700c3.300 1.400 5 4.400 5 8.300H8.600c0-3.900 1.700-6.900 5-8.300A4.200 4.200 0 0 1 16 3z" fill="#81b64c"/><rect x="7.500" y="20" width="17" height="4" rx="1.500" fill="#81b64c"/><rect x="6" y="24.500" width="20" height="3.500" rx="1.700" fill="#5d8a36"/></svg></div>
+      <div class="about-title-group">
+        <span class="about-eyebrow">ABOUT THIS APP</span>
+        <h1>Chess.com Game Analyzer</h1>
+        <p>Free &amp; open-source chess study companion, made by <strong>GrowkillHD</strong>.</p>
+      </div>
+      <span class="about-version">Version 1.0.0</span>
+    </header>
+
+    <section class="about-card about-intro">
+      <h2>What is this app?</h2>
+      <p>Chess.com Game Analyzer is an independent chess practice and game-review app. Import a game by chess.com username or link, review it move by move with Stockfish 19, practise tactics and opening lines, and play locally or against Stockfish-powered bots. It runs fully on your device inside an Android WebView shell; the only network use is fetching your games from chess.com and the optional update check below.</p>
+    </section>
+
+    <section class="about-card about-public-version">
+      <h2>Open source &amp; updates</h2>
+      <p>Version <strong id="about-ver">1.0.0</strong> &middot; free and open source under the <strong>GNU GPL v3.0</strong>. Release APKs are signed with one permanent key, so newer versions install straight over this one and keep your data. Download updates only from the official releases page.</p>
+      <div class="about-actions">
+        <button type="button" class="about-btn" id="check-update">Check for updates</button>
+        <a class="about-btn" href="https://github.com/GrowkillHD/Chess.com-Analyzer/releases" target="_self" rel="noopener noreferrer">Releases &#8599;</a>
+        <a class="about-btn" href="https://github.com/GrowkillHD/Chess.com-Analyzer" target="_self" rel="noopener noreferrer">Source code &#8599;</a>
+      </div>
+      <p class="about-update-msg" id="update-msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="about-card">
+      <h2>Features</h2>
+      <div class="about-features">
+        <article class="about-feature"><span class="about-feature-icon">📊</span><div><h3>Game Analysis</h3><p>Review chess games move by move with Stockfish 19 evaluations, move classifications, and an evaluation graph.</p></div></article>
+        <article class="about-feature"><span class="about-feature-icon">♟</span><div><h3>Play Chess</h3><p>Play a two-player game on one device or challenge Stockfish-based bots at several approximate skill levels.</p></div></article>
+        <article class="about-feature"><span class="about-feature-icon">📖</span><div><h3>Opening Library</h3><p>Explore 339 opening lines with Learn and Practise modes.</p></div></article>
+        <article class="about-feature"><span class="about-feature-icon">🧩</span><div><h3>Chess Puzzles</h3><p>Practice tactics with generated puzzles, hints, solutions, and a locally saved estimated rating.</p></div></article>
+        <article class="about-feature"><span class="about-feature-icon">🎨</span><div><h3>Personal Settings</h3><p>Switch between system, dark, and light themes, and control game sounds.</p></div></article>
+        <article class="about-feature"><span class="about-feature-icon">📱</span><div><h3>Mobile Friendly</h3><p>Portrait layout with touch-friendly controls, a compact navigation bar, and an Android WebView app shell.</p></div></article>
+      </div>
+    </section>
+
+    <section class="about-card about-license">
+      <h2>License &amp; credit</h2>
+      <p>Copyright &copy; 2026 <strong>GrowkillHD</strong>. Licensed under the <a href="LICENSES/GPL-3.0.txt" target="_self">GNU General Public License v3.0</a> with an attribution requirement (see <a href="NOTICE.md" target="_self">NOTICE</a>).</p>
+      <p>If you reuse, modify or redistribute this source code, your project must also be released under the same GPL-3.0 license with its source code available, and you must keep the credit <em>&ldquo;Based on Chess.com Game Analyzer by GrowkillHD&rdquo;</em> with a link to <a href="https://github.com/GrowkillHD/Chess.com-Analyzer" target="_self">the original repository</a>.</p>
+    </section>
+
+    <section class="about-card about-creator">
+      <div class="about-creator-copy"><span class="about-eyebrow">CREATOR</span><h2>GrowkillHD</h2><p>Created and maintained by GrowkillHD.</p></div>
+      <a class="github-profile" href="https://github.com/GrowkillHD" target="_self" rel="noopener noreferrer" aria-label="Creator Github Profile (opens GitHub)">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.6 1.2 3.23.92.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3.01 0 4.29-2.61 5.23-5.1 5.5.4.35.75 1.03.75 2.08v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        <span>Creator Github Profile</span><span class="github-arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <footer class="about-disclaimer">
+      <h2>Disclaimer</h2>
+      <p>Chess.com Game Analyzer is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by Chess.com, Stockfish, or their respective owners. &ldquo;Chess.com&rdquo; and related names and marks belong to their respective owners and are used only to identify the service this project is designed to resemble or interoperate with. This app is provided &ldquo;as is&rdquo;, without warranty of any kind, as described in the GPL-3.0. Engine evaluations, game ratings, bot strengths, and puzzle ratings are estimates and may differ from other chess services.</p>
+      <p>Stockfish and chess.js are third-party software distributed under their own licenses. Their copyright notices and license terms apply. See <strong>THIRD-PARTY-NOTICES.md</strong> for attribution and license information.</p>
+      <p class="about-license-links">License documents: <a href="LICENSES/GPL-3.0.txt" target="_self">This app &mdash; GPL-3.0</a> &middot; <a href="NOTICE.md" target="_self">Notice &amp; credit</a> &middot; <a href="THIRD-PARTY-NOTICES.md" target="_self">Third-party notices</a> &middot; <a href="LICENSES/chess.js-BSD-3-Clause.txt" target="_self">chess.js BSD-3-Clause</a></p>
+    </footer>
+  </div>
+</section>
+</main>
+</div>
+<script src="chess.js"></script>
+<script src="review.js"></script>
+<script src="openings-data.js"></script>
+<script src="puzzles-data.js"></script>
+<script src="icons.js"></script>
+<script src="core.js"></script>
+<script src="engine.js"></script>
+<script src="bots.js"></script>
+<script src="pieces.js"></script>
+<script src="board.js"></script>
+<script src="coach.js"></script>
+<script src="analyze.js"></script>
+<script src="mobile-ui.js"></script>
+<script src="play.js"></script>
+<script src="openings.js"></script>
+<script src="puzzles.js"></script>
+<script src="app.js"></script>
+<script src="updater.js"></script>
+<script>
+(function () {
+  const splash = document.getElementById('splash-screen');
+  if (!splash) return;
+  const startedAt = performance.now();
+  let finished = false;
+  function finishSplash() {
+    if (finished) return;
+    finished = true;
+    const wait = Math.max(0, 650 - (performance.now() - startedAt));
+    setTimeout(() => {
+      splash.classList.add('is-hidden');
+      setTimeout(() => splash.remove(), 380);
+    }, wait);
+  }
+  if (document.readyState === 'complete') finishSplash();
+  else window.addEventListener('load', finishSplash, { once: true });
+  setTimeout(finishSplash, 5000);
+})();
+</script>
+</body></html>
