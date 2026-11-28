@@ -33,6 +33,60 @@ Made by **[GrowkillHD](https://github.com/GrowkillHD)**
 1. Download `Chess.com_game_analyzer_v.<version>.apk` from the [**Releases**](https://github.com/GrowkillHD/Chess.com-Analyzer/releases/latest) page.
 2. Open it on your Android phone (6.0 or newer) and allow *Install unknown apps* for your browser/file manager when asked.
 
+## Run it in a web browser (local web server)
+
+The app is plain HTML / CSS / JavaScript, so you can also use it in Brave, Chrome, Firefox or Edge on a computer. It must be opened through a small local web server — **double-clicking `index.html` will not work**, because browsers block the Stockfish engine (WebAssembly) on `file://` pages.
+
+### Windows
+
+1. **Install Python** from <https://www.python.org/downloads/>. On the first installer screen, tick **"Add python.exe to PATH"**, then click *Install Now*.
+2. **Get the app files:** on this page click the green **Code** button → **Download ZIP**, then right-click the ZIP → **Extract All**.
+3. **Open the `web` folder** inside the extracted folder (the one that contains `index.html`).
+4. Click the folder's **address bar**, type `cmd` and press **Enter**. A black window opens in that folder.
+5. Type this and press Enter:
+   ```
+   python -m http.server 8000
+   ```
+6. Open your browser and go to **<http://localhost:8000>**. The app loads — use the bottom bar to switch between Analyze, Play, Play Bots, Openings, Puzzles and About.
+7. To stop the server, click the black window and press **Ctrl + C**.
+
+**One-click start (optional):** in the `web` folder create a text file named `start.bat` with this content, then double-click it whenever you want to play:
+
+```bat
+@echo off
+start http://localhost:8000
+python -m http.server 8000
+```
+
+### macOS / Linux
+
+```bash
+cd web
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+### Use it on your phone through your computer (same Wi-Fi)
+
+Run the server as above, find your computer's local IP (Windows: `ipconfig` → *IPv4 Address*, for example `192.168.1.20`), then open `http://192.168.1.20:8000` in the phone's browser. Allow Python through the firewall if Windows asks, and only do this on a network you trust.
+
+### Host it online for free (GitHub Pages)
+
+1. In your repository open **Settings → Pages**.
+2. Under **Source** choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**.
+3. After 1–2 minutes the app is live at `https://<your-username>.github.io/<repository-name>/web/` (keep the `/web/` at the end).
+
+> Importing games from chess.com by link may be limited on a hosted page. Run it through `localhost` or use the Android app for the full experience.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| `'python' is not recognized` | Re-run the Python installer and tick **Add python.exe to PATH**, or try `py -m http.server 8000`. |
+| `Address already in use` | Use another port, e.g. `python -m http.server 8080`, and open `http://localhost:8080`. |
+| Page is blank or the engine never loads | Make sure the address starts with `http://localhost`, not `file://`, then hard-refresh with **Ctrl + F5**. |
+| Old version still shows after an update | Hard-refresh with **Ctrl + F5**. |
+
 ## Updating
 
 Every release is signed with the **same permanent key** and has a **higher version code**, so a new APK installs straight over the old one and keeps your data. Just download the new APK from Releases and open it. The app's **About → Check for updates** button tells you when a newer release exists.
@@ -53,7 +107,7 @@ KEYSTORE_PASSWORD=yourpassword python3 tools/build_apk.py --keystore release.p12
 # output: dist/Chess.com_game_analyzer_v.<version>.apk
 ```
 
-You can also run the web app in a desktop browser by serving `web/` (for example `cd web && python3 -m http.server`).
+To run the web version in a browser, see [Run it in a web browser](#run-it-in-a-web-browser-local-web-server).
 
 **Releasing a new version:** change `<meta name="app-version">` in `web/index.html`, build with the *same* keystore, and publish a GitHub release tagged `vX.Y.Z`. The version code is derived automatically (`major*10000 + minor*100 + patch`), so it always increases.
 
