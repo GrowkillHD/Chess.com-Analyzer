@@ -39,15 +39,29 @@ The app is plain HTML / CSS / JavaScript, so you can also use it in Brave, Chrom
 
 ### Windows
 
+> The pictures below are simple illustrations of each step; the last one shows the real app.
+
 1. **Install Python** from <https://www.python.org/downloads/>. On the first installer screen, tick **"Add python.exe to PATH"**, then click *Install Now*.
 2. **Get the app files:** on this page click the green **Code** button → **Download ZIP**, then right-click the ZIP → **Extract All**.
+
+   <img src="docs/guide/step-1-download-zip.png" alt="Step 1: Code button, then Download ZIP" width="640">
+
 3. **Open the `web` folder** inside the extracted folder (the one that contains `index.html`).
 4. Click the folder's **address bar**, type `cmd` and press **Enter**. A black window opens in that folder.
+
+   <img src="docs/guide/step-2-open-cmd.png" alt="Step 2: type cmd in the folder address bar" width="640">
+
 5. Type this and press Enter:
    ```
    python -m http.server 8000
    ```
-6. Open your browser and go to **<http://localhost:8000>**. The app loads — use the bottom bar to switch between Analyze, Play, Play Bots, Openings, Puzzles and About.
+
+   <img src="docs/guide/step-3-run-server.png" alt="Step 3: run python -m http.server 8000" width="640">
+
+6. Open your browser and go to **<http://localhost:8000>**. The app loads — use the menu (left side on a computer, bottom bar on a phone) to switch between Analyze, Play, Play Bots, Openings, Puzzles and About.
+
+   <img src="docs/guide/step-4-open-browser.png" alt="Step 4: open http://localhost:8000 in the browser" width="640">
+
 7. To stop the server, click the black window and press **Ctrl + C**.
 
 **One-click start (optional):** in the `web` folder create a text file named `start.bat` with this content, then double-click it whenever you want to play:
