@@ -1,1 +1,1 @@
-# Chess.com-Analyzer-
+# Chess.com-Analyzer
